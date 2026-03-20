@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TGS CI - Expertise Multi-Marques</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      window.process = { env: { API_KEY: "" } };
+      
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            screens: {
+              'xs': '400px',
+            },
+            colors: {
+              apple: {
+                blue: '#0071e3',
+                deep: '#000000',
+                surface: '#1c1c1e',
+                card: '#2c2c2e',
+                border: '#3a3a3c',
+                muted: '#8e8e93',
+                light: '#f5f5f7'
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.2s ease-out',
+              'slide-up': 'slideUp 0.3s cubic-bezier(0, 0, 0.2, 1)',
+            },
+            keyframes: {
+              fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+              slideUp: { '0%': { transform: 'translateY(10px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+      
+      :root {
+        font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      }
+
+      body {
+        background-color: #000000;
+        color: #f5f5f7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* STRUCTURE A4 UNIFIÉE (ÉCRAN & PRINT) */
+      .printable-page {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        padding: 12mm !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        page-break-after: always !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      @media print {
+        @page {
+          size: A4 portrait;
+          margin: 0 !important;
+        }
+        
+        html, body {
+          width: 210mm !important;
+          min-height: 297mm !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #ffffff !important;
+        }
+
+        #root, .no-print {
+          display: none !important;
+        }
+
+        .printable-page {
+          border: none !important;
+          box-shadow: none !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+
+        /* Fix Firefox/Safari: s'assurer que les fonds s'impriment */
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+      }
+
+      /* Utilitaires UI */
+      .glass {
+        background: rgba(28, 28, 30, 0.85);
+        backdrop-filter: blur(25px) saturate(200%);
+        -webkit-backdrop-filter: blur(25px) saturate(200%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .apple-card {
+        background: #1c1c1e;
+        border: 1px solid #3a3a3c;
+        border-radius: 20px;
+        transition: transform 0.2s ease;
+      }
+
+      /* BARRES DE DÉFILEMENT UNIFIÉES ET VISIBLES (UX CROSS-DEVICE) */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 10px;
+      }
+      
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #4a4a4c;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+        border-radius: 10px;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #0071e3;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+      }
+
+      /* Pour Firefox */
+      .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: #4a4a4c rgba(255, 255, 255, 0.02);
+      }
+      
+      .btn-apple-primary {
+        background: #0071e3;
+        color: white;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Effet d'ombre de scroll horizontal */
+      .scroll-shadow-right {
+        background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,0.5));
+        pointer-events: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.3/client",
+    "jspdf": "https://esm.sh/jspdf@^3.0.4",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "idb": "https://esm.sh/idb@^8.0.3",
+    "jspdf-autotable": "https://esm.sh/jspdf-autotable@^5.0.2",
+    "xlsx": "https://esm.sh/xlsx@^0.18.5",
+    "html2canvas": "https://esm.sh/html2canvas@^1.4.1",
+    "qrcode": "https://esm.sh/qrcode@1.5.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="dark overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "TGS CI - Repair Management Pro",
+  "description": "Système ERP complet pour la gestion d'atelier de réparation Macbook. Inclut la gestion des stocks, facturation, diagnostics assistés par IA et rapports techniques.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
